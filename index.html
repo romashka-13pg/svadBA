@@ -1,0 +1,37 @@
+t', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData(this);
+      let message = "<b>Новая анкета гостя 💌</b>\n";
+      message += `<b>Имя:</b> ${formData.get("name")}\n`;
+      message += `<b>Присутствие:</b> ${formData.get("attendance")}\n`;
+      message += `<b>Алкоголь:</b> ${formData.get("drink") || "—"}\n`;
+      message += `<b>Еда:</b> ${formData.get("food") || "—"}\n`;
+      message += `<b>Пожелания:</b> ${formData.get("wishes") || "—"}\n`;
+
+      fetch(URL_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: CHAT_ID,
+          parse_mode: "HTML",
+          text: message
+        })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          alert("✅ Спасибо! Ваша анкета отправлена 😊");
+          document.getElementById('wedding-form').reset();
+        } else {
+          alert("❌ Ошибка Telegram: " + JSON.stringify(data));
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("⚠ Ошибка сети.");
+      });
+    });
+  </script>
+</body>
+</html>'submi
